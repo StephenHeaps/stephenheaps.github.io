@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Links</title>
+<style>
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.btn:hover {
+  background-color: #0056b3;
+}
+.btn:focus-visible {
+  outline: 3px solid #0056b3;
+  outline-offset: 2px;
+}
+</style>
+</head>
+<body>
+
+<p><a id="link1" href="#" class="btn">…</a></p>
+<p><a id="link2" href="#" target="_blank" class="btn">… in new tab</a></p>
+<p id="msg"></p>
+<script>
+  const url = new URLSearchParams(location.search).get('url');
+  if (url) {
+    const l1 = document.getElementById('link1');
+    const l2 = document.getElementById('link2');
+    l1.href = url;
+    l1.textContent = url;
+    l2.href = url;
+    l2.textContent = url + ' in new tab';
+  } else {
+    document.getElementById('msg').textContent =
+      'No URL specified. Add ?url=https://example.com to the address bar.';
+  }
+</script>
+
+</body>
+</html>
